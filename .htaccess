@@ -1,0 +1,56 @@
+# ============================================================
+#  La Casa del Tornillo S.R.L. — Configuración Apache
+#  URLs limpias: /dashboard, /productos, /inventario/entrada...
+# ============================================================
+
+Options -Indexes
+Options -MultiViews
+AddDefaultCharset UTF-8
+
+# ── Protección de archivos sensibles ─────────────────────────
+<FilesMatch "\.(log|sql|env|json|lock)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "^(config\.php|database\.php)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# ── URLs limpias (mod_rewrite) ───────────────────────────────
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /casa_tornillo/
+
+    # Archivos y directorios reales se sirven directamente
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # /page/action/id  →  index.php?page=&action=&id=
+    RewriteRule ^([a-z][a-z0-9_-]*)/([a-z][a-z0-9_-]*)/([0-9]+)/?$ index.php?page=$1&action=$2&id=$3 [L,QSA]
+
+    # /page/action  →  index.php?page=&action=
+    RewriteRule ^([a-z][a-z0-9_-]*)/([a-z][a-z0-9_-]*)/?$ index.php?page=$1&action=$2 [L,QSA]
+
+    # /page  →  index.php?page=
+    RewriteRule ^([a-z][a-z0-9_-]*)/?$ index.php?page=$1 [L,QSA]
+</IfModule>
+
+# ── Cabeceras de seguridad ───────────────────────────────────
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ── Caché para assets estáticos ──────────────────────────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css                "access plus 7 days"
+    ExpiresByType application/javascript  "access plus 7 days"
+    ExpiresByType image/png               "access plus 30 days"
+    ExpiresByType image/jpeg              "access plus 30 days"
+    ExpiresByType image/svg+xml           "access plus 7 days"
+</IfModule>
