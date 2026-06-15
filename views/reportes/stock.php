@@ -46,6 +46,10 @@
         <i class="bi bi-x-circle me-1"></i>
         <?= count(array_filter($productos, fn($p) => $p['estado_stock'] === 'CRITICO')) ?> Crítico
       </span>
+      <span class="badge bg-info text-dark fs-6 px-3 py-2">
+        <i class="bi bi-arrow-counterclockwise me-1"></i>
+        <?= $cantNivelInicial ?> En nivel inicial
+      </span>
     </div>
   </div>
 
@@ -53,6 +57,13 @@
   <div class="alert alert-warning d-flex align-items-center gap-2 mb-3">
     <i class="bi bi-exclamation-triangle-fill"></i>
     <strong><?= $cantBajo ?> producto(s)</strong> requieren reabastecimiento.
+  </div>
+  <?php endif; ?>
+
+  <?php if ($cantNivelInicial > 0): ?>
+  <div class="alert alert-info d-flex align-items-center gap-2 mb-3">
+    <i class="bi bi-arrow-counterclockwise"></i>
+    <strong><?= $cantNivelInicial ?> producto(s)</strong> con saldo igual o por debajo de su stock inicial.
   </div>
   <?php endif; ?>
 
@@ -68,6 +79,7 @@
               <th>Categoría</th>
               <th>Proveedor</th>
               <th class="text-center">Stock Actual</th>
+              <th class="text-center">Stock Inicial</th>
               <th class="text-center">Stock Mín.</th>
               <th class="text-center">Estado</th>
               <th class="text-end pe-3">Precio Costo</th>
@@ -76,7 +88,7 @@
           <tbody>
             <?php if (empty($productos)): ?>
             <tr>
-              <td colspan="8" class="text-center text-muted py-5">
+              <td colspan="9" class="text-center text-muted py-5">
                 <i class="bi bi-inbox fs-2 d-block mb-2"></i>Sin productos encontrados
               </td>
             </tr>
@@ -90,6 +102,7 @@
               <td class="text-center fw-bold <?= $p['estado_stock'] === 'NORMAL' ? 'text-success' : 'text-danger' ?>">
                 <?= number_format((int)$p['stock_actual']) ?>
               </td>
+              <td class="text-center text-muted"><?= number_format((int)($p['stock_inicial'] ?? 0)) ?></td>
               <td class="text-center text-muted"><?= number_format((int)$p['stock_minimo']) ?></td>
               <td class="text-center">
                 <?php match($p['estado_stock']) {
@@ -97,6 +110,11 @@
                   'BAJO'    => print('<span class="badge bg-warning text-dark">Bajo</span>'),
                   default   => print('<span class="badge bg-success">Normal</span>'),
                 }; ?>
+                <?php if (!empty($p['en_nivel_inicial'])): ?>
+                <span class="badge bg-info text-dark" title="Saldo igual o por debajo del stock inicial">
+                  <i class="bi bi-arrow-counterclockwise"></i>
+                </span>
+                <?php endif; ?>
               </td>
               <td class="text-end pe-3 text-muted small">
                 <?= $p['precio_costo'] ? formatMonto((float)$p['precio_costo']) : '—' ?>
@@ -167,14 +185,15 @@ function descargarPDF() {
             fillColor: [245, 247, 250],
         },
         columnStyles: {
-            0: { cellWidth: 22 },  // Código
-            1: { cellWidth: 55 },  // Nombre
-            2: { cellWidth: 28 },  // Categoría
-            3: { cellWidth: 38 },  // Proveedor
-            4: { cellWidth: 22, halign: 'center' }, // Stock actual
-            5: { cellWidth: 20, halign: 'center' }, // Stock mín
-            6: { cellWidth: 18, halign: 'center' }, // Estado
-            7: { cellWidth: 25, halign: 'right'  }, // Precio
+            0: { cellWidth: 20 },  // Código
+            1: { cellWidth: 48 },  // Nombre
+            2: { cellWidth: 24 },  // Categoría
+            3: { cellWidth: 34 },  // Proveedor
+            4: { cellWidth: 18, halign: 'center' }, // Stock actual
+            5: { cellWidth: 18, halign: 'center' }, // Stock inicial
+            6: { cellWidth: 18, halign: 'center' }, // Stock mín
+            7: { cellWidth: 18, halign: 'center' }, // Estado
+            8: { cellWidth: 22, halign: 'right'  }, // Precio
         },
         didParseCell: function (data) {
             // Colorear filas según estado

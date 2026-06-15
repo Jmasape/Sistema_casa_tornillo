@@ -4,3 +4,31 @@
 [2026-06-05 00:58:59] [INFO] [::1] [admin@casatornillo.pe] [productos] CREAR: Producto #21: C01
 [2026-06-05 01:00:35] [INFO] [::1] [admin@casatornillo.pe] [proveedores] CREAR: Proveedor #6: MISOFMAVA
 [2026-06-05 01:01:29] [INFO] [::1] [admin@casatornillo.pe] Venta VTA-2026-000013: 1 ítem(s)
+[2026-06-09 02:30:40] [ERROR] [::1] [anónimo] [login] No se pudo conectar a la base de datos. Contacte al administrador. en C:\xampp\htdocs\casa_tornillo\config\database.php:46
+[2026-06-09 02:30:40] [ERROR] [::1] [anónimo] [login] No se pudo conectar a la base de datos. Contacte al administrador. en C:\xampp\htdocs\casa_tornillo\config\database.php:46
+[2026-06-09 02:30:40] [ERROR] [::1] [anónimo] [login] No se pudo conectar a la base de datos. Contacte al administrador. en C:\xampp\htdocs\casa_tornillo\config\database.php:46
+[2026-06-09 02:30:40] [ERROR] [::1] [anónimo] [login] No se pudo conectar a la base de datos. Contacte al administrador. en C:\xampp\htdocs\casa_tornillo\config\database.php:46
+[2026-06-09 02:30:40] [ERROR] [::1] [anónimo] [login] No se pudo conectar a la base de datos. Contacte al administrador. en C:\xampp\htdocs\casa_tornillo\config\database.php:46
+[2026-06-09 02:30:40] [ERROR] [::1] [anónimo] [login] No se pudo conectar a la base de datos. Contacte al administrador. en C:\xampp\htdocs\casa_tornillo\config\database.php:46
+[2026-06-09 02:30:40] [ERROR] [::1] [anónimo] [login] No se pudo conectar a la base de datos. Contacte al administrador. en C:\xampp\htdocs\casa_tornillo\config\database.php:46
+[2026-06-09 02:30:40] [ERROR] [::1] [anónimo] [login] No se pudo conectar a la base de datos. Contacte al administrador. en C:\xampp\htdocs\casa_tornillo\config\database.php:46
+[2026-06-09 02:30:40] [ERROR] [::1] [anónimo] [login] No se pudo conectar a la base de datos. Contacte al administrador. en C:\xampp\htdocs\casa_tornillo\config\database.php:46
+[2026-06-09 02:30:40] [ERROR] [::1] [anónimo] [login] No se pudo conectar a la base de datos. Contacte al administrador. en C:\xampp\htdocs\casa_tornillo\config\database.php:46
+[2026-06-09 02:36:09] [INFO] [::1] [admin@casatornillo.pe] Login exitoso
+[2026-06-09 02:40:07] [INFO] [::1] [admin@casatornillo.pe] Venta VTA-2026-000013: 1 ítem(s)
+[2026-06-09 02:43:17] [INFO] [::1] [admin@casatornillo.pe] Logout: admin@casatornillo.pe
+[2026-06-09 02:43:41] [INFO] [::1] [vendedor@casatornillo.pe] Login exitoso
+[2026-06-09 02:46:48] [INFO] [::1] [vendedor@casatornillo.pe] Logout: vendedor@casatornillo.pe
+[2026-06-09 02:47:02] [INFO] [::1] [almacen@casatornillo.pe] Login exitoso
+[2026-06-09 02:47:59] [INFO] [::1] [almacen@casatornillo.pe] Salida #14 [MERMA] prod=12 cant=5 suc=1
+[2026-06-09 02:49:32] [INFO] [::1] [almacen@casatornillo.pe] Salida #15 [MERMA] prod=12 cant=95 suc=1
+[2026-06-09 02:55:19] [ERROR] [::1] [almacen@casatornillo.pe] Crear OC: There is already an active transaction
+[2026-06-11 05:01:41] [INFO] [::1] [admin@casatornillo.pe] Login exitoso
+[2026-06-11 05:35:31] [INFO] [::1] [admin@casatornillo.pe] Login exitoso
+[2026-06-11 05:38:08] [INFO] [::1] [admin@casatornillo.pe] Login exitoso
+[2026-06-11 05:39:29] [INFO] [::1] [admin@casatornillo.pe] Entrada #16 prod=1 cant=25 suc=1
+[2026-06-11 05:54:30] [ERROR] [::1] [admin@casatornillo.pe] Crear OC: There is already an active transaction
+[2026-06-11 05:55:32] [INFO] [::1] [admin@casatornillo.pe] [ordenes] CREAR: OC #1
+[2026-06-11 05:56:00] [INFO] [::1] [admin@casatornillo.pe] [ordenes] CAMBIAR_ESTADO: OC #1 → ENVIADA
+[2026-06-11 05:56:01] [INFO] [::1] [admin@casatornillo.pe] [ordenes] RECEPCIONAR: OC #1 recepcionada → entradas generadas
+[2026-06-11 13:33:34] [INFO] [::1] [admin@casatornillo.pe] Login exitoso

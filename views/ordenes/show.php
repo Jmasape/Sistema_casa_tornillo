@@ -5,7 +5,7 @@
     <a href="<?= BASE_URL ?>/index.php?page=ordenes" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i></a>
     <h4 class="fw-bold mb-0" style="color:#1a3c5e;">
       <i class="bi bi-cart me-2" style="color:#e8a020;"></i>
-      Orden de Compra — <code><?= e($orden['numero']) ?></code>
+      Registro de Compra — <code><?= e($orden['numero']) ?></code>
     </h4>
     <?php
     $estadoColors = ['BORRADOR'=>'secondary','ENVIADA'=>'primary','RECIBIDA'=>'success','ANULADA'=>'danger'];
@@ -14,7 +14,7 @@
   </div>
 
   <div class="row g-4">
-    <!-- Datos de la OC -->
+    <!-- Datos del Registro -->
     <div class="col-12 col-md-4">
       <div class="card border-0 shadow-sm">
         <div class="card-header py-2" style="background:#1a3c5e;">
@@ -47,7 +47,7 @@
               <button type="submit" class="btn btn-sm btn-primary w-100"><i class="bi bi-send me-1"></i>Marcar como Enviada</button>
             </form>
             <form method="POST" action="<?= BASE_URL ?>/index.php?page=ordenes&action=cambiarestado&id=<?= $orden['id_orden'] ?>"
-                  onsubmit="return confirmDelete('¿Anular esta orden?')">
+                  onsubmit="return confirmDelete('¿Anular este registro de compra?')">
               <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
               <input type="hidden" name="estado" value="ANULADA">
               <button type="submit" class="btn btn-sm btn-outline-danger w-100"><i class="bi bi-x-circle me-1"></i>Anular</button>
@@ -57,7 +57,7 @@
                   onsubmit="return confirm('¿Confirmar recepción? Se generarán las entradas de inventario automáticamente.')">
               <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
               <button type="submit" class="btn btn-sm btn-success w-100">
-                <i class="bi bi-box-arrow-in-down me-1"></i>Recepcionar OC
+                <i class="bi bi-box-arrow-in-down me-1"></i>Recepcionar Registro
               </button>
             </form>
             <?php endif; ?>
@@ -71,7 +71,7 @@
     <div class="col-12 col-md-8">
       <div class="card border-0 shadow-sm">
         <div class="card-header py-2 d-flex justify-content-between" style="background:#1a3c5e;">
-          <h6 class="mb-0 text-white"><i class="bi bi-list-ul me-1" style="color:#e8a020;"></i>Productos ordenados</h6>
+          <h6 class="mb-0 text-white"><i class="bi bi-list-ul me-1" style="color:#e8a020;"></i>Productos registrados</h6>
           <button onclick="window.print()" class="btn btn-sm btn-outline-light"><i class="bi bi-printer"></i></button>
         </div>
         <div class="card-body p-0">
@@ -117,7 +117,7 @@
         </div>
         <?php if ($orden['estado'] === 'RECIBIDA'): ?>
         <div class="card-footer bg-success-subtle text-success fw-semibold text-center">
-          <i class="bi bi-check-circle-fill me-2"></i>OC recepcionada — entradas de inventario generadas automáticamente
+          <i class="bi bi-check-circle-fill me-2"></i>Registro de compra recibido — entradas de inventario generadas automáticamente
         </div>
         <?php endif; ?>
       </div>

@@ -6,6 +6,8 @@ $rolPrin        = e($roles[0] ?? 'SIN ROL');
 $esAdmin        = in_array('ADMIN', $roles, true);
 $sucursalNombre = e($_SESSION['sucursal_nombre'] ?? '');
 try { $bajoStockCnt = getBajoStockCount(); } catch (\Throwable) { $bajoStockCnt = 0; }
+try { $nivelInicialCnt = getNivelInicialCount(); } catch (\Throwable) { $nivelInicialCnt = 0; }
+$alertasStockCnt = $bajoStockCnt + $nivelInicialCnt;
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -59,10 +61,10 @@ try { $bajoStockCnt = getBajoStockCount(); } catch (\Throwable) { $bajoStockCnt 
   <div class="ms-auto d-flex align-items-center gap-2">
     <a href="<?= BASE_URL ?>/index.php?page=reportes&action=stock"
        class="btn btn-sm btn-link text-white p-0 position-relative notification-bell"
-       title="<?= $bajoStockCnt ?> producto(s) bajo stock mínimo">
-      <i class="bi bi-bell<?= $bajoStockCnt > 0 ? '-fill' : '' ?> fs-5"></i>
-      <?php if ($bajoStockCnt > 0): ?>
-      <span class="notification-badge"><?= $bajoStockCnt > 99 ? '99+' : $bajoStockCnt ?></span>
+       title="<?= $bajoStockCnt ?> producto(s) bajo stock mínimo, <?= $nivelInicialCnt ?> en nivel inicial">
+      <i class="bi bi-bell<?= $alertasStockCnt > 0 ? '-fill' : '' ?> fs-5"></i>
+      <?php if ($alertasStockCnt > 0): ?>
+      <span class="notification-badge"><?= $alertasStockCnt > 99 ? '99+' : $alertasStockCnt ?></span>
       <?php endif; ?>
     </a>
 

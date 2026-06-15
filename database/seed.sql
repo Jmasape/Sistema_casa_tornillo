@@ -78,52 +78,52 @@ INSERT INTO proveedor (nombre, ruc, telefono, correo, direccion) VALUES
 --                 4=Remaches/Clavos  5=Selladores 6=Estructuras
 -- ============================================================
 INSERT INTO producto
-  (codigo, nombre, descripcion, stock_actual, stock_minimo, precio_costo, id_proveedor, id_categoria)
+  (codigo, nombre, descripcion, stock_actual, stock_inicial, stock_minimo, precio_costo, id_proveedor, id_categoria)
 VALUES
-  ('TOR-001','Tornillo hexagonal 1/4" x 1"', 'Galvanizado grado 5',              150, 50, 0.08, 1, 1),
-  ('TOR-002','Tornillo hexagonal 3/8" x 2"', 'Negro grado 2',                    200, 80, 0.15, 1, 1),
-  ('TOR-003','Tornillo autoperforante 8x1"',  'Punta broca',                      500,100, 0.05, 2, 1),
-  ('TUE-001','Tuerca hexagonal 1/4"',         'Galvanizada grado 2',              300,100, 0.04, 1, 1),
-  ('TUE-002','Tuerca hexagonal 3/8"',         'Negra grado 2',                    250, 80, 0.07, 1, 1),
-  ('ARO-001','Arandela plana 1/4"',           'Acero estándar',                   400,120, 0.03, 1, 1),
-  ('ARO-002','Arandela de presión 3/8"',      'Spring lock',                      300,100, 0.05, 2, 1),
-  ('PER-001','Perno carruaje 1/2" x 3"',      'Galvanizado',                      100, 40, 0.45, 1, 1),
-  ('CLA-001','Clavo de acero 2"',             'Redondo de construcción x kg',      50, 20, 2.50, 3, 4),
-  ('CLA-002','Clavo de acero 3"',             'Redondo de construcción x kg',      30, 15, 2.20, 3, 4),
-  ('ANC-001','Anclaje expansivo 3/8" x 3"',  'Tipo Fischer',                      80, 30, 0.85, 2, 2),
-  ('ANC-002','Anclaje expansivo 1/2" x 4"',  'Para concreto',                     60, 25, 1.20, 2, 2),
-  ('REM-001','Remache ciego 3/16" x 1/2"',   'Pop aluminio-acero',               350,100, 0.08, 4, 4),
-  ('CAB-001','Caballete metálico 60cm',        'Para construcción',                 15,  5,12.50, 3, 6),
-  ('PAS-001','Pasador seguridad 1/4" x 2"',   'Con anillo de seguridad',          120, 40, 0.35, 2, 6),
-  ('EMP-001','Empaquetadura EPDM 1/2"',       'Para tubería agua fría',           200, 60, 0.25, 5, 5),
-  ('EMP-002','Cinta teflón rollo 1/2" x 10m', 'Teflón profesional',              180, 50, 1.80, 5, 5),
-  ('DIS-001','Disco de corte metal 4.5"',     'Amoladora — acero inox',            40, 15, 3.50, 4, 3),
-  ('BRO-001','Broca HSS 6mm',                 'Acero rápido metal/madera',         25, 10, 4.20, 4, 3),
-  ('BRO-002','Broca concreto SDS 8mm',        'Para taladro percutor',             20,  8, 6.80, 4, 3);
+  ('TOR-001','Tornillo hexagonal 1/4" x 1"', 'Galvanizado grado 5',              150, 150, 50, 0.08, 1, 1),
+  ('TOR-002','Tornillo hexagonal 3/8" x 2"', 'Negro grado 2',                    200, 200, 80, 0.15, 1, 1),
+  ('TOR-003','Tornillo autoperforante 8x1"',  'Punta broca',                      500, 500,100, 0.05, 2, 1),
+  ('TUE-001','Tuerca hexagonal 1/4"',         'Galvanizada grado 2',              300, 300,100, 0.04, 1, 1),
+  ('TUE-002','Tuerca hexagonal 3/8"',         'Negra grado 2',                    250, 250, 80, 0.07, 1, 1),
+  ('ARO-001','Arandela plana 1/4"',           'Acero estándar',                   400, 400,120, 0.03, 1, 1),
+  ('ARO-002','Arandela de presión 3/8"',      'Spring lock',                      300, 300,100, 0.05, 2, 1),
+  ('PER-001','Perno carruaje 1/2" x 3"',      'Galvanizado',                      100, 100, 40, 0.45, 1, 1),
+  ('CLA-001','Clavo de acero 2"',             'Redondo de construcción x kg',      50,  50, 20, 2.50, 3, 4),
+  ('CLA-002','Clavo de acero 3"',             'Redondo de construcción x kg',      30,  30, 15, 2.20, 3, 4),
+  ('ANC-001','Anclaje expansivo 3/8" x 3"',  'Tipo Fischer',                      80,  80, 30, 0.85, 2, 2),
+  ('ANC-002','Anclaje expansivo 1/2" x 4"',  'Para concreto',                     60,  60, 25, 1.20, 2, 2),
+  ('REM-001','Remache ciego 3/16" x 1/2"',   'Pop aluminio-acero',               350, 350,100, 0.08, 4, 4),
+  ('CAB-001','Caballete metálico 60cm',        'Para construcción',                 15,  15,  5,12.50, 3, 6),
+  ('PAS-001','Pasador seguridad 1/4" x 2"',   'Con anillo de seguridad',          120, 120, 40, 0.35, 2, 6),
+  ('EMP-001','Empaquetadura EPDM 1/2"',       'Para tubería agua fría',           200, 200, 60, 0.25, 5, 5),
+  ('EMP-002','Cinta teflón rollo 1/2" x 10m', 'Teflón profesional',              180, 180, 50, 1.80, 5, 5),
+  ('DIS-001','Disco de corte metal 4.5"',     'Amoladora — acero inox',            40,  40, 15, 3.50, 4, 3),
+  ('BRO-001','Broca HSS 6mm',                 'Acero rápido metal/madera',         25,  25, 10, 4.20, 4, 3),
+  ('BRO-002','Broca concreto SDS 8mm',        'Para taladro percutor',             20,  20,  8, 6.80, 4, 3);
 
 -- ============================================================
 --  4. ENTRADAS DE INVENTARIO
 --     id_sucursal = 1 (Casa Central — Chiclayo)
 -- ============================================================
 INSERT INTO entrada_inventario
-  (fecha, cantidad, observacion, id_producto, id_usuario, id_sucursal)
+  (fecha, cantidad, motivo_ingreso, observacion, id_producto, id_usuario, id_sucursal)
 VALUES
-  ('2026-05-01', 200, 'Compra inicial de temporada',      1,  1, 1),
-  ('2026-05-01', 300, 'Compra inicial de temporada',      2,  1, 1),
-  ('2026-05-02', 500, 'Reposición urgente',               3,  1, 1),
-  ('2026-05-05', 150, 'Orden de compra OC-2026-0001',     4,  1, 1),
-  ('2026-05-05', 100, 'Orden de compra OC-2026-0001',     5,  1, 1),
-  ('2026-05-10', 200, 'Stock inicial',                    6,  1, 1),
-  ('2026-05-10', 100, 'Stock inicial',                    7,  1, 1),
-  ('2026-05-15',  50, 'Compra directa proveedor',         8,  1, 1),
-  ('2026-05-20', 100, 'Reposición mensual',               9,  2, 1),
-  ('2026-05-22',  80, 'Reposición mensual',              10,  2, 1),
+  ('2026-05-01', 200, 'INVENTARIO_INICIAL', 'Compra inicial de temporada',      1,  1, 1),
+  ('2026-05-01', 300, 'INVENTARIO_INICIAL', 'Compra inicial de temporada',      2,  1, 1),
+  ('2026-05-02', 500, 'COMPRA',             'Reposición urgente',               3,  1, 1),
+  ('2026-05-05', 150, 'COMPRA',             'Orden de compra OC-2026-0001',     4,  1, 1),
+  ('2026-05-05', 100, 'COMPRA',             'Orden de compra OC-2026-0001',     5,  1, 1),
+  ('2026-05-10', 200, 'INVENTARIO_INICIAL', 'Stock inicial',                    6,  1, 1),
+  ('2026-05-10', 100, 'INVENTARIO_INICIAL', 'Stock inicial',                    7,  1, 1),
+  ('2026-05-15',  50, 'COMPRA',             'Compra directa proveedor',         8,  1, 1),
+  ('2026-05-20', 100, 'COMPRA',             'Reposición mensual',               9,  2, 1),
+  ('2026-05-22',  80, 'COMPRA',             'Reposición mensual',              10,  2, 1),
   -- Sucursal Piura (id_sucursal = 2)
-  ('2026-05-03',  80, 'Stock inicial Piura',             11,  3, 2),
-  ('2026-05-03',  60, 'Stock inicial Piura',             12,  3, 2),
-  ('2026-05-08', 200, 'Reposición Piura',                13,  3, 2),
-  ('2026-05-12',  30, 'Stock inicial Piura',             18,  3, 2),
-  ('2026-05-12',  20, 'Stock inicial Piura',             19,  3, 2);
+  ('2026-05-03',  80, 'INVENTARIO_INICIAL', 'Stock inicial Piura',             11,  3, 2),
+  ('2026-05-03',  60, 'INVENTARIO_INICIAL', 'Stock inicial Piura',             12,  3, 2),
+  ('2026-05-08', 200, 'COMPRA',             'Reposición Piura',                13,  3, 2),
+  ('2026-05-12',  30, 'INVENTARIO_INICIAL', 'Stock inicial Piura',             18,  3, 2),
+  ('2026-05-12',  20, 'INVENTARIO_INICIAL', 'Stock inicial Piura',             19,  3, 2);
 
 -- ============================================================
 --  5. SALIDAS DE INVENTARIO

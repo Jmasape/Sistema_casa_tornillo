@@ -95,6 +95,25 @@
               <div class="invalid-feedback">Ingrese una cantidad mayor a cero.</div>
             </div>
 
+            <!-- Motivo de ingreso -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold required-field">Motivo de ingreso</label>
+              <select name="motivo_ingreso" class="form-select" required>
+                <?php foreach ($motivosIngreso as $clave => $etiqueta): ?>
+                <option value="<?= $clave ?>"><?= match($clave) {
+                  'COMPRA'             => '🛒 Compra a proveedor',
+                  'INVENTARIO_INICIAL' => '📦 Inventario inicial',
+                  'AJUSTE_INVENTARIO'  => '⚖️ Ajuste por inventario físico',
+                  'DEVOLUCION_CLIENTE' => '↩️ Devolución de cliente',
+                  'TRANSFERENCIA'      => '🚚 Transferencia entre almacenes',
+                  'OTRO'               => '📋 Otro',
+                  default              => $etiqueta,
+                } ?></option>
+                <?php endforeach; ?>
+              </select>
+              <div class="invalid-feedback">Seleccione el motivo de ingreso.</div>
+            </div>
+
             <!-- Fecha -->
             <div class="mb-3">
               <label class="form-label fw-semibold required-field">Fecha (RN-03)</label>
@@ -107,7 +126,7 @@
             <div class="mb-4">
               <label class="form-label fw-semibold">Observación</label>
               <textarea name="observacion" class="form-control" rows="2"
-                        placeholder="Orden de compra, motivo de ingreso (opcional)"></textarea>
+                        placeholder="Detalles adicionales (opcional)"></textarea>
             </div>
 
             <div class="d-flex gap-2 justify-content-end">

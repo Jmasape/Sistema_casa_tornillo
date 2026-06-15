@@ -21,6 +21,17 @@
   </div>
   <?php endif; ?>
 
+  <!-- Alerta saldo en nivel inicial -->
+  <?php if ($cantNivelInicial > 0): ?>
+  <div class="alert alert-info d-flex align-items-center gap-2 mb-4">
+    <i class="bi bi-arrow-counterclockwise fs-5"></i>
+    <div>
+      <strong><?= $cantNivelInicial ?> producto(s)</strong> con saldo igual o por debajo de su stock inicial.
+      <a href="<?= BASE_URL ?>/index.php?page=reportes&action=stock" class="alert-link ms-1">Ver reporte →</a>
+    </div>
+  </div>
+  <?php endif; ?>
+
   <!-- ══ KPIs FILA 1 ══ -->
   <div class="row g-3 mb-4">
     <div class="col-6 col-sm-4 col-xl-2">
@@ -75,7 +86,7 @@
           <div class="card-body text-center py-3">
             <div class="metric-icon bg-primary-soft mx-auto mb-2"><i class="bi bi-cart-plus text-primary fs-4"></i></div>
             <div class="metric-value"><?= $ocPendientes ?></div>
-            <div class="metric-label">OC Pendientes</div>
+            <div class="metric-label">Compras Pendientes</div>
           </div>
         </a>
       </div>

@@ -18,6 +18,8 @@ function sidebarItem(string $href, string $icon, string $label,
 }
 
 try { $bajoStockCnt = getBajoStockCount(); } catch (\Throwable) { $bajoStockCnt = 0; }
+try { $nivelInicialCnt = getNivelInicialCount(); } catch (\Throwable) { $nivelInicialCnt = 0; }
+$alertasStockCnt = $bajoStockCnt + $nivelInicialCnt;
 ?>
 
 <div class="offcanvas offcanvas-start sidebar-offcanvas" tabindex="-1"
@@ -52,7 +54,7 @@ try { $bajoStockCnt = getBajoStockCount(); } catch (\Throwable) { $bajoStockCnt 
       <div class="sidebar-section">Inventario</div>
       <?= sidebarItem(url('inventario','entrada'),'box-arrow-in-down','Registrar Entrada',$cp,'inventario',$ca,'entrada') ?>
       <?= sidebarItem(url('inventario','salida'),'box-arrow-up','Registrar Salida',$cp,'inventario',$ca,'salida') ?>
-      <?= sidebarItem(url('ordenes'),'cart-plus','Órdenes de Compra',$cp,'ordenes') ?>
+      <?= sidebarItem(url('ordenes'),'cart-plus','Registro de Compra',$cp,'ordenes') ?>
       <?php endif; ?>
 
       <!-- ══ VENTAS (ADMIN y VENDEDOR) ══ -->
@@ -71,7 +73,7 @@ try { $bajoStockCnt = getBajoStockCount(); } catch (\Throwable) { $bajoStockCnt 
 
       <!-- ══ REPORTES ══ -->
       <div class="sidebar-section">Reportes</div>
-      <?= sidebarItem(url('reportes','stock'),'clipboard-data','Stock Actual',$cp,'reportes',$ca,'stock',$bajoStockCnt) ?>
+      <?= sidebarItem(url('reportes','stock'),'clipboard-data','Stock Actual',$cp,'reportes',$ca,'stock',$alertasStockCnt) ?>
       <?php if (hasRole('ADMIN') || hasRole('ALMACEN')): ?>
       <?= sidebarItem(url('reportes','movimientos'),'arrow-left-right','Movimientos',$cp,'reportes',$ca,'movimientos') ?>
       <?php endif; ?>

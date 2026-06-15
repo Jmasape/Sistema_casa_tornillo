@@ -39,7 +39,8 @@ CREATE TABLE IF NOT EXISTS sucursal (
   telefono    VARCHAR(20),
   correo      VARCHAR(150),
   activo      TINYINT(1) DEFAULT 1,
-  creado_en   TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  creado_en   TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_sucursal_nombre (nombre)
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS usuario (
@@ -87,6 +88,7 @@ CREATE TABLE IF NOT EXISTS producto (
   nombre         VARCHAR(200)  NOT NULL,
   descripcion    TEXT,
   stock_actual   INT           NOT NULL DEFAULT 0,
+  stock_inicial  INT           NOT NULL DEFAULT 0,
   stock_minimo   INT           NOT NULL DEFAULT 0,
   precio_costo   DECIMAL(10,2),
   id_proveedor   INT,
@@ -100,9 +102,11 @@ CREATE TABLE IF NOT EXISTS producto (
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS entrada_inventario (
-  id_entrada  INT AUTO_INCREMENT PRIMARY KEY,
-  fecha       DATE         NOT NULL,
-  cantidad    INT          NOT NULL,
+  id_entrada     INT AUTO_INCREMENT PRIMARY KEY,
+  fecha          DATE         NOT NULL,
+  cantidad       INT          NOT NULL,
+  motivo_ingreso ENUM('COMPRA','INVENTARIO_INICIAL','AJUSTE_INVENTARIO','DEVOLUCION_CLIENTE','TRANSFERENCIA','OTRO')
+                 NOT NULL DEFAULT 'COMPRA',
   observacion VARCHAR(300),
   id_producto INT          NOT NULL,
   id_usuario  INT          NOT NULL,
@@ -280,8 +284,26 @@ CREATE OR REPLACE VIEW v_movimientos AS
     u.apellido,
     COALESCE(s.nombre,'—') AS sucursal,
     e.id_sucursal,
-    'ENTRADA'              AS tipo_detalle,
-    e.observacion          AS detalle,
+    CASE e.motivo_ingreso
+      WHEN 'INVENTARIO_INICIAL' THEN 'Inventario inicial'
+      WHEN 'AJUSTE_INVENTARIO'  THEN 'Ajuste por inventario físico'
+      WHEN 'DEVOLUCION_CLIENTE' THEN 'Devolución de cliente'
+      WHEN 'TRANSFERENCIA'      THEN 'Transferencia entre almacenes'
+      WHEN 'OTRO'               THEN 'Otro'
+      ELSE 'Compra a proveedor'
+    END                    AS tipo_detalle,
+    CONCAT(
+      CASE e.motivo_ingreso
+        WHEN 'INVENTARIO_INICIAL' THEN 'Inventario inicial'
+        WHEN 'AJUSTE_INVENTARIO'  THEN 'Ajuste por inventario físico'
+        WHEN 'DEVOLUCION_CLIENTE' THEN 'Devolución de cliente'
+        WHEN 'TRANSFERENCIA'      THEN 'Transferencia entre almacenes'
+        WHEN 'OTRO'               THEN 'Otro'
+        ELSE 'Compra a proveedor'
+      END,
+      CASE WHEN e.observacion IS NOT NULL AND e.observacion <> ''
+           THEN CONCAT(' — ', e.observacion) ELSE '' END
+    )                      AS detalle,
     e.creado_en
   FROM entrada_inventario e
   JOIN producto  p ON p.id_producto = e.id_producto

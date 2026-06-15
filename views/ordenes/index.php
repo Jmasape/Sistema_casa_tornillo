@@ -1,10 +1,10 @@
 <?php require_once __DIR__ . '/../layouts/header.php'; ?>
 <div class="container-fluid py-4">
   <div class="d-flex align-items-center justify-content-between mb-4">
-    <h4 class="fw-bold mb-0" style="color:#1a3c5e;"><i class="bi bi-cart-plus me-2" style="color:#e8a020;"></i>Órdenes de Compra</h4>
+    <h4 class="fw-bold mb-0" style="color:#1a3c5e;"><i class="bi bi-cart-plus me-2" style="color:#e8a020;"></i>Registro de Compra</h4>
     <?php if (hasRole('ADMIN') || hasRole('ALMACEN')): ?>
     <a href="<?= BASE_URL ?>/index.php?page=ordenes&action=create" class="btn btn-sm fw-semibold" style="background:#1a3c5e;color:#fff;">
-      <i class="bi bi-plus-circle me-1"></i>Nueva OC
+      <i class="bi bi-plus-circle me-1"></i>Nuevo Registro
     </a>
     <?php endif; ?>
   </div>
@@ -57,7 +57,7 @@
           </thead>
           <tbody>
             <?php if (empty($ordenes)): ?>
-            <tr><td colspan="8" class="text-center text-muted py-5"><i class="bi bi-cart fs-2 d-block mb-2"></i>Sin órdenes de compra</td></tr>
+            <tr><td colspan="8" class="text-center text-muted py-5"><i class="bi bi-cart fs-2 d-block mb-2"></i>Sin registros de compra</td></tr>
             <?php else: ?>
             <?php foreach ($ordenes as $oc): ?>
             <tr>

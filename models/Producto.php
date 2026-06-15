@@ -72,22 +72,30 @@ class Producto
             throw new AppException('El código "' . e($data['codigo']) . '" ya está en uso. (RN-01)');
         }
 
-        $stmt = $this->db->prepare(
-            'INSERT INTO producto
-               (codigo, nombre, descripcion, stock_actual, stock_minimo,
-                precio_costo, id_proveedor, id_categoria)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-        );
-        $stmt->execute([
+        $stockActual = max(0, (int)($data['stock_actual'] ?? 0));
+
+        $cols  = ['codigo', 'nombre', 'descripcion', 'stock_actual', 'stock_minimo', 'precio_costo', 'id_proveedor', 'id_categoria'];
+        $vals  = [
             trim($data['codigo']),
             trim($data['nombre']),
             trim($data['descripcion'] ?? ''),
-            max(0, (int)($data['stock_actual'] ?? 0)),
+            $stockActual,
             max(0, (int)($data['stock_minimo'] ?? 0)),
             !empty($data['precio_costo'])  ? (float)$data['precio_costo']      : null,
             !empty($data['id_proveedor'])  ? (int)$data['id_proveedor']        : null,
             !empty($data['id_categoria'])  ? (int)$data['id_categoria']        : null,
-        ]);
+        ];
+        $marks = array_fill(0, count($cols), '?');
+
+        // stock_inicial guarda el valor de stock_actual al momento del registro (RN: avisos de nivel inicial)
+        if ($this->tieneStockInicial()) {
+            $cols[]  = 'stock_inicial';
+            $vals[]  = $stockActual;
+            $marks[] = '?';
+        }
+
+        $sql = 'INSERT INTO producto (' . implode(', ', $cols) . ') VALUES (' . implode(', ', $marks) . ')';
+        $this->db->prepare($sql)->execute($vals);
         return (int)$this->db->lastInsertId();
     }
 
@@ -153,6 +161,48 @@ class Producto
         )->fetchColumn();
     }
 
+    /** Verificar si la columna stock_inicial existe en producto */
+    private function tieneStockInicial(): bool
+    {
+        try {
+            $this->db->query('SELECT stock_inicial FROM producto LIMIT 0');
+            return true;
+        } catch (\PDOException) {
+            return false;
+        }
+    }
+
+    /**
+     * Productos cuyo saldo actual ya llegó (o bajó) al nivel del stock inicial registrado.
+     *
+     * @return array<int,array<string,mixed>>
+     */
+    public function getEnNivelInicial(): array
+    {
+        if (!$this->tieneStockInicial()) {
+            return [];
+        }
+        $stmt = $this->db->query(
+            'SELECT p.*, pr.nombre AS nombre_proveedor, c.nombre AS nombre_categoria
+             FROM producto p
+             LEFT JOIN proveedor pr ON pr.id_proveedor = p.id_proveedor
+             LEFT JOIN categoria c  ON c.id_categoria  = p.id_categoria
+             WHERE p.activo = 1 AND p.stock_inicial > 0 AND p.stock_actual <= p.stock_inicial
+             ORDER BY p.nombre'
+        );
+        return $stmt->fetchAll();
+    }
+
+    public function getEnNivelInicialCount(): int
+    {
+        if (!$this->tieneStockInicial()) {
+            return 0;
+        }
+        return (int)$this->db->query(
+            'SELECT COUNT(*) FROM producto WHERE activo = 1 AND stock_inicial > 0 AND stock_actual <= stock_inicial'
+        )->fetchColumn();
+    }
+
     public function deactivate(int $id): bool
     {
         return $this->db->prepare(
@@ -187,6 +237,10 @@ class Producto
 
         $whereSql = implode(' AND ', $where);
 
+        $nivelInicialSel = $this->tieneStockInicial()
+            ? '(p.stock_inicial > 0 AND p.stock_actual <= p.stock_inicial) AS en_nivel_inicial'
+            : '0 AS en_nivel_inicial';
+
         $stmt = $this->db->prepare(
             "SELECT p.*,
                     pr.nombre AS nombre_proveedor,
@@ -195,7 +249,8 @@ class Producto
                       WHEN p.stock_actual = 0                      THEN 'CRITICO'
                       WHEN p.stock_actual < p.stock_minimo         THEN 'BAJO'
                       ELSE 'NORMAL'
-                    END AS estado_stock
+                    END AS estado_stock,
+                    {$nivelInicialSel}
              FROM producto p
              LEFT JOIN proveedor pr ON pr.id_proveedor = p.id_proveedor
              LEFT JOIN categoria c  ON c.id_categoria  = p.id_categoria
@@ -216,8 +271,23 @@ class Producto
      */
     public function getMovimientos(int $idProducto): array
     {
+        $entradaDetalle = $this->tieneMotivoIngreso()
+            ? "CONCAT(
+                  CASE e.motivo_ingreso
+                    WHEN 'INVENTARIO_INICIAL' THEN 'Inventario inicial'
+                    WHEN 'AJUSTE_INVENTARIO'  THEN 'Ajuste por inventario físico'
+                    WHEN 'DEVOLUCION_CLIENTE' THEN 'Devolución de cliente'
+                    WHEN 'TRANSFERENCIA'      THEN 'Transferencia entre almacenes'
+                    WHEN 'OTRO'               THEN 'Otro'
+                    ELSE 'Compra a proveedor'
+                  END,
+                  CASE WHEN e.observacion IS NOT NULL AND e.observacion <> ''
+                       THEN CONCAT(' — ', e.observacion) ELSE '' END
+               )"
+            : 'e.observacion';
+
         $stmt = $this->db->prepare(
-            "SELECT 'ENTRADA' AS tipo, e.fecha, e.cantidad, e.observacion AS detalle,
+            "SELECT 'ENTRADA' AS tipo, e.fecha, e.cantidad, {$entradaDetalle} AS detalle,
                     CONCAT(u.nombre,' ',u.apellido) AS usuario, s.nombre AS sucursal,
                     e.creado_en
              FROM entrada_inventario e
@@ -236,6 +306,17 @@ class Producto
         );
         $stmt->execute([$idProducto, $idProducto]);
         return $stmt->fetchAll();
+    }
+
+    /** Verificar si la columna motivo_ingreso existe en entrada_inventario */
+    private function tieneMotivoIngreso(): bool
+    {
+        try {
+            $this->db->query('SELECT motivo_ingreso FROM entrada_inventario LIMIT 0');
+            return true;
+        } catch (\PDOException) {
+            return false;
+        }
     }
 
     /** Valor total del inventario */

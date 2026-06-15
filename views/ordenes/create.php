@@ -2,7 +2,7 @@
 <div class="container-fluid py-4">
   <div class="d-flex align-items-center gap-2 mb-4">
     <a href="<?= BASE_URL ?>/index.php?page=ordenes" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i></a>
-    <h4 class="fw-bold mb-0" style="color:#1a3c5e;"><i class="bi bi-cart-plus me-2" style="color:#e8a020;"></i>Nueva Orden de Compra</h4>
+    <h4 class="fw-bold mb-0" style="color:#1a3c5e;"><i class="bi bi-cart-plus me-2" style="color:#e8a020;"></i>Nuevo Registro de Compra</h4>
   </div>
   <?php if ($error): ?><div class="alert alert-danger"><?= e($error) ?></div><?php endif; ?>
 
@@ -14,7 +14,7 @@
       <div class="col-12 col-md-4">
         <div class="card border-0 shadow-sm h-100">
           <div class="card-header py-3" style="background:#1a3c5e;">
-            <h6 class="mb-0 text-white"><i class="bi bi-info-circle me-2" style="color:#e8a020;"></i>Datos de la OC</h6>
+            <h6 class="mb-0 text-white"><i class="bi bi-info-circle me-2" style="color:#e8a020;"></i>Datos del Registro</h6>
           </div>
           <div class="card-body p-3">
             <div class="mb-3">
@@ -55,7 +55,7 @@
       <div class="col-12 col-md-8">
         <div class="card border-0 shadow-sm">
           <div class="card-header py-3 d-flex justify-content-between align-items-center" style="background:#1a3c5e;">
-            <h6 class="mb-0 text-white"><i class="bi bi-list-ul me-2" style="color:#e8a020;"></i>Productos a ordenar</h6>
+            <h6 class="mb-0 text-white"><i class="bi bi-list-ul me-2" style="color:#e8a020;"></i>Productos del registro</h6>
             <button type="button" class="btn btn-sm btn-light" id="addRow"><i class="bi bi-plus"></i> Agregar fila</button>
           </div>
           <div class="card-body p-0">
@@ -91,7 +91,7 @@
           </div>
           <div class="card-footer bg-white d-flex justify-content-end gap-2">
             <a href="<?= BASE_URL ?>/index.php?page=ordenes" class="btn btn-outline-secondary"><i class="bi bi-x me-1"></i>Cancelar</a>
-            <button type="submit" class="btn fw-semibold" style="background:#1a3c5e;color:#fff;"><i class="bi bi-floppy me-1"></i>Crear Orden de Compra</button>
+            <button type="submit" class="btn fw-semibold" style="background:#1a3c5e;color:#fff;"><i class="bi bi-floppy me-1"></i>Crear Registro de Compra</button>
           </div>
         </div>
       </div>

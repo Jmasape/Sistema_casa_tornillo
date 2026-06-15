@@ -70,6 +70,17 @@
                 <div class="form-text">Solo se modifica con entradas/salidas</div>
               </div>
 
+              <!-- Stock inicial (solo lectura) -->
+              <?php if (isset($producto['stock_inicial'])): ?>
+              <div class="col-6 col-md-3">
+                <label class="form-label fw-semibold">Stock inicial</label>
+                <input type="text" class="form-control bg-light text-muted"
+                       value="<?= (int)$producto['stock_inicial'] ?>"
+                       readonly>
+                <div class="form-text">Registrado al crear el producto</div>
+              </div>
+              <?php endif; ?>
+
               <!-- Stock mínimo -->
               <div class="col-6 col-md-3">
                 <label class="form-label fw-semibold">Stock mínimo</label>

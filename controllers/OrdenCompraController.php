@@ -12,7 +12,7 @@ class OrdenCompraController
     public function __construct()
     {
         if (!hasRole('ADMIN') && !hasRole('ALMACEN')) {
-            flash('error', 'Sin permisos para gestionar órdenes de compra.');
+            flash('error', 'Sin permisos para gestionar registros de compra.');
             header('Location: ' . url('dashboard'));
         }
         $this->model          = new OrdenCompra();
@@ -66,7 +66,7 @@ class OrdenCompraController
                 }
 
                 if (empty($detalles)) {
-                    $error = 'Agregue al menos un producto a la orden.';
+                    $error = 'Agregue al menos un producto al registro.';
                 } else {
                     try {
                         $cabecera = array_merge($_POST, ['id_usuario' => $_SESSION['usuario_id']]);
@@ -75,12 +75,12 @@ class OrdenCompraController
                         }
                         $id = $this->model->create($cabecera, $detalles);
                         auditar('CREAR', 'ordenes', "OC #{$id}");
-                        flash('success', 'Orden de compra creada exitosamente.');
+                        flash('success', 'Registro de compra creado exitosamente.');
                         header('Location: ' . BASE_URL . '/index.php?page=ordenes&action=show&id=' . $id);
                         exit;
                     } catch (\Exception $e) {
                         appLog('error', 'Crear OC: ' . $e->getMessage());
-                        $error = 'Error al crear la orden: ' . $e->getMessage();
+                        $error = 'Error al crear el registro: ' . $e->getMessage();
                     }
                 }
             }
@@ -94,7 +94,7 @@ class OrdenCompraController
     {
         $orden = $this->model->findById($id);
         if (!$orden) {
-            flash('error', 'Orden no encontrada.');
+            flash('error', 'Registro no encontrado.');
             header('Location: ' . url('ordenes'));
         }
         $flash     = getFlash();
@@ -125,7 +125,7 @@ class OrdenCompraController
             try {
                 $this->model->recepcionar($id, (int)$_SESSION['usuario_id']);
                 auditar('RECEPCIONAR', 'ordenes', "OC #{$id} recepcionada → entradas generadas");
-                flash('success', 'OC recepcionada. Entradas de inventario generadas automáticamente.');
+                flash('success', 'Registro de compra recepcionado. Entradas de inventario generadas automáticamente.');
             } catch (\Exception $e) {
                 flash('error', $e->getMessage());
             }

@@ -73,10 +73,11 @@ class InventarioController
             header('Location: ' . url('dashboard'));
         }
 
-        $productos  = $this->productoModel->getAllForSelect();
-        $sucursales = $this->getSucursales();   // vacío para no-ADMIN
-        $flash      = getFlash();
-        $csrfToken  = generateCsrfToken();
+        $productos      = $this->productoModel->getAllForSelect();
+        $sucursales     = $this->getSucursales();   // vacío para no-ADMIN
+        $motivosIngreso = EntradaInventario::MOTIVOS;
+        $flash          = getFlash();
+        $csrfToken      = generateCsrfToken();
         require_once __DIR__ . '/../views/inventario/entrada.php';
     }
 

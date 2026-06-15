@@ -8,6 +8,16 @@ class EntradaInventario
 {
     private PDO $db;
 
+    /** Motivos de ingreso disponibles (ENUM motivo_ingreso) */
+    public const MOTIVOS = [
+        'COMPRA'             => 'Compra a proveedor',
+        'INVENTARIO_INICIAL' => 'Inventario inicial',
+        'AJUSTE_INVENTARIO'  => 'Ajuste por inventario físico',
+        'DEVOLUCION_CLIENTE' => 'Devolución de cliente',
+        'TRANSFERENCIA'      => 'Transferencia entre almacenes',
+        'OTRO'               => 'Otro',
+    ];
+
     public function __construct()
     {
         $this->db = Database::getInstance()->getConnection();
@@ -18,6 +28,17 @@ class EntradaInventario
     {
         try {
             $this->db->query('SELECT id_sucursal FROM entrada_inventario LIMIT 0');
+            return true;
+        } catch (\PDOException) {
+            return false;
+        }
+    }
+
+    /** Verificar si la columna motivo_ingreso existe en la tabla */
+    private function tieneMotivoIngreso(): bool
+    {
+        try {
+            $this->db->query('SELECT motivo_ingreso FROM entrada_inventario LIMIT 0');
             return true;
         } catch (\PDOException) {
             return false;
@@ -49,34 +70,28 @@ class EntradaInventario
             throw new AppException('Debe seleccionar un producto.');
         }
 
-        $haySuc = $this->tieneIdSucursal();
-
-        if ($haySuc && !empty($data['id_sucursal'])) {
-            $stmt = $this->db->prepare(
-                'INSERT INTO entrada_inventario (fecha, cantidad, observacion, id_producto, id_usuario, id_sucursal)
-                 VALUES (?, ?, ?, ?, ?, ?)'
-            );
-            $stmt->execute([
-                $fecha,
-                $cantidad,
-                trim($data['observacion'] ?? ''),
-                (int)$data['id_producto'],
-                (int)$data['id_usuario'],
-                (int)$data['id_sucursal'],
-            ]);
-        } else {
-            $stmt = $this->db->prepare(
-                'INSERT INTO entrada_inventario (fecha, cantidad, observacion, id_producto, id_usuario)
-                 VALUES (?, ?, ?, ?, ?)'
-            );
-            $stmt->execute([
-                $fecha,
-                $cantidad,
-                trim($data['observacion'] ?? ''),
-                (int)$data['id_producto'],
-                (int)$data['id_usuario'],
-            ]);
+        $motivo = strtoupper(trim($data['motivo_ingreso'] ?? 'COMPRA'));
+        if (!array_key_exists($motivo, self::MOTIVOS)) {
+            $motivo = 'COMPRA';
         }
+
+        $cols  = ['fecha', 'cantidad', 'observacion', 'id_producto', 'id_usuario'];
+        $vals  = [$fecha, $cantidad, trim($data['observacion'] ?? ''), (int)$data['id_producto'], (int)$data['id_usuario']];
+        $marks = ['?', '?', '?', '?', '?'];
+
+        if ($this->tieneMotivoIngreso()) {
+            $cols[]  = 'motivo_ingreso';
+            $vals[]  = $motivo;
+            $marks[] = '?';
+        }
+        if ($this->tieneIdSucursal() && !empty($data['id_sucursal'])) {
+            $cols[]  = 'id_sucursal';
+            $vals[]  = (int)$data['id_sucursal'];
+            $marks[] = '?';
+        }
+
+        $sql = 'INSERT INTO entrada_inventario (' . implode(', ', $cols) . ') VALUES (' . implode(', ', $marks) . ')';
+        $this->db->prepare($sql)->execute($vals);
 
         return (int)$this->db->lastInsertId();
     }

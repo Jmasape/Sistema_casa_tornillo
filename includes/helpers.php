@@ -160,6 +160,28 @@ function getBajoStockCount(): int
 }
 
 /**
+ * Contar productos cuyo saldo llegó (o bajó) al nivel del stock inicial registrado (caché 90 s en sesión)
+ */
+function getNivelInicialCount(): int
+{
+    $now = time();
+    if (isset($_SESSION['_nic_ts'], $_SESSION['_nic_val'])
+        && ($now - $_SESSION['_nic_ts']) < 90) {
+        return (int)$_SESSION['_nic_val'];
+    }
+    try {
+        $cnt = (int)Database::getInstance()->getConnection()
+            ->query('SELECT COUNT(*) FROM producto WHERE activo=1 AND stock_inicial>0 AND stock_actual<=stock_inicial')
+            ->fetchColumn();
+        $_SESSION['_nic_val'] = $cnt;
+        $_SESSION['_nic_ts']  = $now;
+        return $cnt;
+    } catch (\Throwable) {
+        return 0;
+    }
+}
+
+/**
  * Renderizar paginación Bootstrap con URLs limpias.
  *
  * @param int   $totalPages   Número total de páginas

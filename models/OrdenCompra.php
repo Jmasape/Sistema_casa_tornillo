@@ -15,25 +15,19 @@ class OrdenCompra
 
     /**
      * Generar número de OC correlativo: OC-2026-0001
+     * Debe ejecutarse dentro de una transacción ya iniciada por el llamador.
      */
     public function generarNumero(): string
     {
         $anio = (int)date('Y');
-        $this->db->beginTransaction();
-        try {
-            $this->db->prepare(
-                'INSERT INTO secuencia_oc (anio, ultimo_numero) VALUES (?, 1)
-                 ON DUPLICATE KEY UPDATE ultimo_numero = ultimo_numero + 1'
-            )->execute([$anio]);
-            $num = (int)$this->db->query(
-                "SELECT ultimo_numero FROM secuencia_oc WHERE anio = {$anio}"
-            )->fetchColumn();
-            $this->db->commit();
-            return sprintf('OC-%d-%04d', $anio, $num);
-        } catch (\PDOException $e) {
-            $this->db->rollBack();
-            throw $e;
-        }
+        $this->db->prepare(
+            'INSERT INTO secuencia_oc (anio, ultimo_numero) VALUES (?, 1)
+             ON DUPLICATE KEY UPDATE ultimo_numero = ultimo_numero + 1'
+        )->execute([$anio]);
+        $num = (int)$this->db->query(
+            "SELECT ultimo_numero FROM secuencia_oc WHERE anio = {$anio}"
+        )->fetchColumn();
+        return sprintf('OC-%d-%04d', $anio, $num);
     }
 
     /**
@@ -197,12 +191,13 @@ class OrdenCompra
             foreach ($oc['detalles'] as $d) {
                 if ((int)$d['cantidad_pedida'] <= 0) continue;
                 $entradaModel->create([
-                    'fecha'       => date('Y-m-d'),
-                    'cantidad'    => (int)$d['cantidad_pedida'],
-                    'observacion' => 'Recepción OC ' . $oc['numero'],
-                    'id_producto' => (int)$d['id_producto'],
-                    'id_usuario'  => $idUsuario,
-                    'id_sucursal' => $oc['id_sucursal'] ?? null,
+                    'fecha'          => date('Y-m-d'),
+                    'cantidad'       => (int)$d['cantidad_pedida'],
+                    'motivo_ingreso' => 'COMPRA',
+                    'observacion'    => 'Recepción OC ' . $oc['numero'],
+                    'id_producto'    => (int)$d['id_producto'],
+                    'id_usuario'     => $idUsuario,
+                    'id_sucursal'    => $oc['id_sucursal'] ?? null,
                 ]);
             }
             $this->cambiarEstado($idOrden, 'RECIBIDA');

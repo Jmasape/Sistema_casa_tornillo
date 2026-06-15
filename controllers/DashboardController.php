@@ -26,10 +26,11 @@ class DashboardController
         $idSucursal = hasRole('ADMIN') ? null : ($_SESSION['id_sucursal'] ?? null);
 
         // ── KPIs BÁSICOS (no dependen de migraciones) ────────
-        $totalProductos  = $this->productoModel->countAll();
-        $bajoStock       = $this->productoModel->getBajoStock();
-        $cantBajoStock   = count($bajoStock);
-        $valorInventario = $this->productoModel->getValorTotal();
+        $totalProductos   = $this->productoModel->countAll();
+        $bajoStock        = $this->productoModel->getBajoStock();
+        $cantBajoStock    = count($bajoStock);
+        $cantNivelInicial = $this->productoModel->getEnNivelInicialCount();
+        $valorInventario  = $this->productoModel->getValorTotal();
 
         // Entradas/salidas hoy (tolerante a falta de id_sucursal)
         try {

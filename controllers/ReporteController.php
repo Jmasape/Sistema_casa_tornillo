@@ -34,8 +34,9 @@ class ReporteController
     {
         $filtro    = trim($_GET['filtro']       ?? '');
         $idCat     = (int)($_GET['id_categoria'] ?? 0);
-        $productos = $this->productoModel->getStockReport($filtro, $idCat);
-        $cantBajo  = count(array_filter($productos, fn($p) => $p['estado_stock'] !== 'NORMAL'));
+        $productos        = $this->productoModel->getStockReport($filtro, $idCat);
+        $cantBajo         = count(array_filter($productos, fn($p) => $p['estado_stock'] !== 'NORMAL'));
+        $cantNivelInicial = count(array_filter($productos, fn($p) => !empty($p['en_nivel_inicial'])));
 
         // Categorías para el filtro
         $categorias = [];
@@ -239,13 +240,13 @@ class ReporteController
         fwrite($output, "\xEF\xBB\xBF"); // BOM UTF-8
 
         if ($tipo === 'stock') {
-            fputcsv($output, ['Código', 'Nombre', 'Categoría', 'Proveedor', 'Stock Total', 'Stock Mínimo', 'Estado', 'Precio Costo (S/.)']);
+            fputcsv($output, ['Código', 'Nombre', 'Categoría', 'Proveedor', 'Stock Total', 'Stock Inicial', 'Stock Mínimo', 'Estado', 'Precio Costo (S/.)']);
             foreach ($this->productoModel->getStockReport() as $p) {
                 fputcsv($output, [
                     $p['codigo'], $p['nombre'],
                     $p['nombre_categoria'] ?? '-',
                     $p['nombre_proveedor'] ?? '-',
-                    $p['stock_actual'], $p['stock_minimo'],
+                    $p['stock_actual'], $p['stock_inicial'] ?? 0, $p['stock_minimo'],
                     $p['estado_stock'],
                     number_format((float)($p['precio_costo'] ?? 0), 2),
                 ]);
